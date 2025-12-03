@@ -1,0 +1,14 @@
+{
+  "village": {
+    "desa": "Desa Kronjo",
+    "kecamatan": "Kronjo",
+    "kabupaten": "Kab.Tangerang",
+    "propinsi": "Banten"
+  },
+  "admin": {
+    "email": "admin@sibad.local",
+    "username": "Admin"
+  },
+  "createdBy": "H.DAERUBI HILMI,S.Kom",
+  "createdAt": "2025-12-02T00:00:00.000Z"
+}

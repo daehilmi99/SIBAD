@@ -1,0 +1,25 @@
+{
+  "name": "sibad-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "bcryptjs": "^2.4.3",
+    "exceljs": "^4.3.0",
+    "jsonwebtoken": "^9.0.0",
+    "multer": "^1.4.5-lts.1",
+    "next": "13.5.4",
+    "pdfkit": "^0.13.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "sharp": "^0.32.4",
+    "googleapis": "^116.0.0",
+    "cloudinary": "^1.35.0"
+  }
+}

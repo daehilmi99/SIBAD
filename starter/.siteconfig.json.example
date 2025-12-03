@@ -1,0 +1,13 @@
+{
+  "village": {
+    "desa": "Nama Desa",
+    "kecamatan": "Kecamatan",
+    "kabupaten": "Kabupaten",
+    "propinsi": "Propinsi"
+  },
+  "admin": {
+    "email": "admin@example.com"
+  },
+  "createdBy": "H.DAERUBI HILMI,S.Kom",
+  "createdAt": ""
+}
