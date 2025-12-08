@@ -87,3 +87,34 @@ Catatan tentang TeraBox:
 
 # SIBAD
 Sistem informasi Bantuan Desa 
+
+## Enabling Scraping and Google Drive (optional, opt-in)
+
+- Scraping with headless Chromium: the project includes a `cek-bansos` route that can perform scraping using `puppeteer-core` + `chrome-aws-lambda`.
+	- This is intentionally OFF by default to avoid bundling large native dependencies. To enable runtime scraping, set the environment variable `ENABLE_SCRAPE=true` on the server and provide a Chromium executable path if necessary:
+
+```bash
+ENABLE_SCRAPE=true
+PUPPETEER_EXECUTABLE_PATH=/path/to/chrome-or-chromium
+```
+
+	- Note: Puppeteer and chrome launchers require a compatible Chrome/Chromium binary on the host (or the chrome-aws-lambda runtime). For serverless platforms, follow the platform's guidance for shipping a browser binary, or run scraping from a separate service.
+	- Security & legality: only enable scraping for sites you are permitted to scrape and respect robots/captcha and the site's terms of service. This template provides a simulated fallback when scraping is disabled.
+
+- Google Drive: there are two ways to provide Drive credentials to the app:
+	- `GDRIVE_SERVICE_ACCOUNT_JSON`: set this env var to the full service-account JSON string (useful for Vercel/hosted envs).
+	- `GDRIVE_CREDENTIALS_PATH`: an alternative path to a JSON file on disk that contains the service account credentials (useful for local/dev).
+
+Example env (sensitive values should not be committed):
+
+```bash
+# Option A: inline JSON (recommended for server env variables)
+GDRIVE_SERVICE_ACCOUNT_JSON='{"type":"service_account", ... }'
+GDRIVE_FOLDER_ID=your_drive_folder_id_here
+
+# Option B: credentials path (local dev)
+GDRIVE_CREDENTIALS_PATH=/home/user/keys/gdrive-sa.json
+GDRIVE_FOLDER_ID=your_drive_folder_id_here
+```
+
+After configuring these vars, Drive uploads from server routes will work. If not present, the app will fall back to storing files using the configured storage provider (e.g., Supabase, Cloudinary) or local uploads during development.
